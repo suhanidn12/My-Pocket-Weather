@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  transition: background 1s ease;
+  overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 40px;
+    width: 500px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.5s ease;
+}
+
+.title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: rgb(20, 20, 20);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    white-space: nowrap;
+    border: dotted black 2px;
+    border-radius: 18px;
+    padding: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 80%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.4s ease;
+  animation: floatInput 3s ease-in-out infinite alternate;
+  background: rgba(255,255,255,0.2);
+  color: #1e1d1d;
+}
+
+.search-box input::placeholder {
+  color: rgba(255,255,255,0.8);
+}
+
+.search-box button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  margin-left: -40px;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  color: #000000;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+@keyframes floatInput {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-8px); }
+}
+
+#weatherResult img {
+  width: 80px;
+  height: 80px;
+}
+
+#weatherResult h2 {
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+
+#weatherResult h3 {
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+#weatherResult p {
+  font-size: 1rem;
+}
+
+#localTime {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Background themes */
+.sunny {
+  background: linear-gradient(-45deg, #FFB75E, #ED8F03, #FFCE00, #FF8C00);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+.cloudy {
+  background: linear-gradient(-45deg, #757F9A, #D7DDE8, #A0AEC0, #9CAFB7);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+}
+.rainy {
+  background: linear-gradient(-45deg, #00C6FB, #005BEA, #0072ff, #00c3ff);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+.clear {
+  background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+  background-size: 400% 400%;
+  animation: bgMove 15s ease infinite;
+}
+.snow {
+  background: linear-gradient(-45deg, #E0EAFC, #CFDEF3, #F0F2F0, #E0EAFD);
+  background-size: 400% 400%;
+  animation: bgMove 20s ease infinite;
+}
+.storm {
+  background: linear-gradient(-45deg, #232526, #414345, #2C3E50, #4CA1AF);
+  background-size: 400% 400%;
+  animation: bgMove 8s ease infinite;
+}
+.default {
+  background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #89f7fe, #66a6ff);
+  background-size: 400% 400%;
+  animation: bgMove 14s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
